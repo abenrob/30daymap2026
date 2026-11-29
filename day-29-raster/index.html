@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Storm Nils, pixel by pixel · Day 29</title>
+  <meta name="description" content="Storm Nils over France, February 2026: 72 hours of ERA5 gusts read from the ARCO Zarr store, collapsing into the official Copernicus windstorm footprint, then sharpened to 1.5 km.">
+  <meta property="og:title" content="Storm Nils, pixel by pixel">
+  <meta property="og:description" content="72 hourly ERA5 rasters that add up exactly to the official Copernicus footprint: 154 km/h on the Landes coast, 27% of France above 90 km/h.">
+  <meta property="og:image" content="https://abenrob.github.io/30daymap2026/day-29-raster/images/preview.png">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../shared/style.css">
+  <style>
+    main { max-width: 760px; margin: 0 auto; padding: 0 16px 40px; }
+    video { display: block; width: 100%; max-width: 540px; margin: 8px auto 16px; border-radius: 8px; background: #0e0e10; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0 16px; }
+    td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+    td.n { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="quiet"><a href="../">30DayMapChallenge 2026</a> · Day 29 · Raster</div>
+    <h1>Storm Nils, pixel by pixel</h1>
+  </header>
+  <main>
+    <video src="https://cdn.jsdelivr.net/gh/abenrob/30daymap2026@main/day-29-raster/images/day-29-nils.mp4" poster="images/preview.png" controls muted loop playsinline preload="metadata"></video>
+
+    <p>Storm Nils crossed south-west France on 11 and 12 February 2026. Windstorm risk is usually described with a footprint: the strongest gust each place saw during the storm. Copernicus publishes one per storm, built from ERA5. I read Nils's hourly ERA5 gusts for France from Google's ARCO-ERA5 Zarr store and kept them as raw 28 km pixels. Taking each pixel's worst hour over the footprint's 72-hour window gives back the official footprint exactly. The video then sharpens to the Copernicus 1.5 km downscaled footprint and draws the 90 and 120 km/h lines.</p>
+
+    <table>
+      <tr><th></th><th class="n">28 km (ERA5)</th><th class="n">1.5 km (downscaled)</th></tr>
+      <tr><td>Peak gust in France</td><td class="n">140 km/h</td><td class="n">154 km/h</td></tr>
+      <tr><td>France above 90 km/h</td><td class="n">172,000 km² (31%)</td><td class="n">147,000 km² (27%)</td></tr>
+      <tr><td>France above 120 km/h</td><td class="n">18,700 km²</td><td class="n">12,700 km²</td></tr>
+      <tr><td>Worst hour over France</td><td class="n" colspan="2">12 Feb, 01:00 UTC</td></tr>
+    </table>
+
+    <p class="quiet">Nils is C3S Hodges track 1903; the footprint is the maximum gust over 72 hours centred on 11 Feb 18:00 UTC. ERA5 is a reanalysis, and the 1.5 km detail is statistical downscaling (terrain and wind-shear effects): modelled, not measured. The lines are a reading aid, not a damage model. Motion between hours is interpolated.
+    ERA5 and C3S windstorm footprints (doi:10.24381/bf1f06a9), Copernicus Climate Change Service / ECMWF, Copernicus licence. Relief: IGN RGE ALTI via the Géoplateforme (Licence Ouverte 2.0). Borders: Natural Earth.
+    Method, numbers and scripts: <a href="https://github.com/abenrob/30daymap2026/tree/main/day-29-raster">README and code on GitHub</a>.</p>
+  </main>
+</body>
+</html>

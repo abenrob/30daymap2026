@@ -1,0 +1,22 @@
+name: day29-raster
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - xarray
+  - netcdf4
+  - zarr              # ERA5 from the ARCO Zarr store
+  - gcsfs             #   ... on Google Cloud Storage
+  - numpy
+  - pandas
+  - scipy
+  - scikit-image      # contour lines
+  - pyproj
+  - shapely>=2.0
+  - matplotlib        # hillshade
+  - pillow
+  - requests
+  - ffmpeg
+  - pip
+  - pip:
+      - cdsapi>=0.7.2   # Copernicus Climate Data Store

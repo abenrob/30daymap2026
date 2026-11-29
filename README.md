@@ -39,6 +39,7 @@ In day order. A row is added when the day is published.
 | 25 | Is this a map? | [The whole sky above Charmant Som in one fisheye, with the Alps and the valley lights around the rim](day-25-is-this-a-map/) |
 | 26 | Water | [The Garonne flood moving downriver, seen through the clouds: Tonneins on 12 February, Langon on the 17th](day-26-water/) ([video](https://abenrob.github.io/30daymap2026/day-26-water/)) |
 | 27 | New tool | [The Aiguille Dibona, from IGN orthophoto to ink drawing, rendered in Blender](day-27-new-tool/) ([video](https://abenrob.github.io/30daymap2026/day-27-new-tool/)) |
+| 29 | Raster | [Storm Nils, pixel by pixel: 72 hours of ERA5 gusts that add up exactly to the official Copernicus footprint](day-29-raster/) ([video](https://abenrob.github.io/30daymap2026/day-29-raster/)) |
 
 ## Layout
 

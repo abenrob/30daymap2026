@@ -1,8 +1,9 @@
-# Deploy the site to GitHub Pages without the heavy media.
-# Videos and GIFs stay in git (the READMEs link them on GitHub), but they are
-# removed from the Pages artifact. Pages that play a video load it from jsDelivr,
-# which serves files straight from this repo with the right MIME type:
-#   https://cdn.jsdelivr.net/gh/abenrob/30daymap2026@main/<path>
+# Deploy the site to GitHub Pages.
+# The day pages play their mp4s from the same site (src="images/..."), so the
+# mp4s stay in the artifact (about 63 MB in total, well under the 1 GB Pages
+# limit). GIFs and .mov files are dropped: only the READMEs use them, and they
+# link to them on GitHub. jsDelivr is no longer an option because it refuses
+# GitHub repos over 50 MB.
 # Requires Settings > Pages > Source: GitHub Actions.
 name: Deploy Pages
 
@@ -28,9 +29,9 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
-      - name: Drop media and source-only files from the artifact
+      - name: Drop GIFs, .mov and source-only files from the artifact
         run: |
-          find . -type f \( -iname '*.mp4' -o -iname '*.gif' -o -iname '*.mov' \) -not -path './.git/*' -print -delete
+          find . -type f \( -iname '*.gif' -o -iname '*.mov' \) -not -path './.git/*' -print -delete
           rm -rf .github
           du -sh --exclude=.git .
       - uses: actions/configure-pages@v6

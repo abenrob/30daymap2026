@@ -24,7 +24,7 @@
     <h1>The Garonne flood moving downriver, seen through the clouds</h1>
   </header>
   <main>
-    <video src="https://cdn.jsdelivr.net/gh/abenrob/30daymap2026@main/day-26-water/images/day-26-garonne.mp4" poster="images/preview.png" controls muted loop playsinline preload="metadata"></video>
+    <video src="images/day-26-garonne.mp4" poster="images/preview.png" controls muted loop playsinline preload="metadata"></video>
 
     <p>In February 2026 the Garonne rose to historic levels, under cloud. Sentinel-1 radar sees through it: calm water reflects the signal away and comes back black. I read 76 Sentinel-1 scenes from ESA's EOPF Sentinel Zarr with <code>xarray-eopf</code>, which calibrates and terrain-corrects each one onto a 50 m IGN grid as it opens. A cell counts as water when it is dark and at least 5 dB darker than a dry autumn reference from the same orbit. The colour is the day open water first appeared there.</p>
 
